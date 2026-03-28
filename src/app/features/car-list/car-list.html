@@ -1,0 +1,8 @@
+<div class="car-grid">
+  @for (car of carsList; track car.id) {
+    <app-car-card 
+      [car]="car" 
+      (carSelected)="handleCardAction($event)">
+    </app-car-card>
+  }
+</div>
