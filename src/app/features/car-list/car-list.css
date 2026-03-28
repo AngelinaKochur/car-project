@@ -1,0 +1,13 @@
+.car-grid {
+  display: grid;
+  /* Автоматична сітка: мінімум 280px для картки */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}

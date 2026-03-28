@@ -1,0 +1,26 @@
+<div class="car-card">
+  <img [src]="car.imageUrl" [alt]="car.brand + ' ' + car.model">
+  
+  <div class="card-content">
+    <h3>{{ car.brand | uppercase }} {{ car.model }}</h3>
+    <p class="status" [class.sold]="car.status === 'Продано'">{{ car.status }}</p>
+    
+    <p class="desc">{{ car.description }}</p>
+    
+    <div class="specs">
+      <span> {{ car.specifications.engine }}</span>
+      <span> {{ car.specifications.fuelType }}</span>
+    </div>
+
+    <div class="tags">
+      @for (tag of car.tags; track tag) {
+        <span class="tag">#{{ tag }}</span>
+      }
+    </div>
+
+    <div class="footer">
+  <div class="price">{{ car.price | currency:'USD':'symbol':'1.0-0' }}</div>
+  <div class="date">{{ car.releaseDate | date:'dd.MM.yyyy' }}</div>
+</div>
+  </div>
+</div>
