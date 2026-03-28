@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Car } from '../../../models/car';
 
@@ -9,6 +9,15 @@ import { Car } from '../../../models/car';
   templateUrl: './car-card.html',
   styleUrl: './car-card.css'
 })
+
 export class CarCardComponent {
   @Input({ required: true }) car!: Car;
+
+
+  @Output() carSelected = new EventEmitter<number>();
+
+ 
+  onBtnClick(): void {
+    this.carSelected.emit(this.car.id);
+  }
 }

@@ -1,10 +1,8 @@
-<div class="container">
-  <h2>Наш автопарк</h2>
-  <div class="car-grid">
-    @for (carItem of carsList; track carItem.id) {
-      <app-car-card [car]="carItem"></app-car-card>
-    } @empty {
-      <p>На жаль, автомобілів наразі немає.</p>
-    }
-  </div>
+<div class="car-grid">
+  @for (car of carsList; track car.id) {
+    <app-car-card 
+      [car]="car" 
+      (carSelected)="handleCardAction($event)">
+    </app-car-card>
+  }
 </div>

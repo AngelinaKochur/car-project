@@ -11,7 +11,8 @@ export const CARS: Car[] = [
         releaseDate: new Date('2023-11-15'),
         status: CarStatus.Available,
         tags: ['Electric', 'Luxury', 'Tech'],
-        specifications: { engine: 'Dual Motor', fuelType: 'Electric', transmission: 'Auto' }
+        specifications: { engine: 'Dual Motor', fuelType: 'Electric', transmission: 'Auto' },
+        isDiscount: true // Етап 2: Додано акцію (з'явиться червоний бейдж)
     },
     {
         id: 2,
@@ -21,7 +22,7 @@ export const CARS: Car[] = [
         price: 92000,
         imageUrl: 'https://placehold.co/400x250/990000/white?text=BMW+M4',
         releaseDate: new Date('2024-01-10'),
-        status: CarStatus.Reserved,
+        status: CarStatus.Reserved, // Етап 1: Статус Reserved (жовтий бейдж)
         tags: ['Sport', 'German', 'Fast'],
         specifications: { engine: '3.0L Turbo', fuelType: 'Petrol', transmission: 'M Steptronic' }
     },
@@ -30,7 +31,7 @@ export const CARS: Car[] = [
         brand: 'Audi',
         model: 'RS6 Avant',
         description: 'Потужний універсал, що поєднує практичність і суперкар динаміку.',
-        price: 125000,
+        price: 125000, // Етап 5: Ціна > 100к (золота рамка)
         imageUrl: 'https://placehold.co/400x250/222222/white?text=Audi+RS6',
         releaseDate: new Date('2024-02-20'),
         status: CarStatus.Available,
@@ -42,12 +43,12 @@ export const CARS: Car[] = [
         brand: 'Porsche',
         model: '911 Carrera',
         description: 'Ікона спортивних авто з бездоганною керованістю.',
-        price: 115000,
+        price: 115000, // Етап 5: Ціна > 100к (золота рамка)
         imageUrl: 'https://placehold.co/400x250/cccccc/black?text=Porsche+911',
         releaseDate: new Date('2023-09-05'),
         status: CarStatus.Available,
         tags: ['Sport', 'Premium', 'Iconic'],
-        specifications: { engine: '3.0L Twin Turbo Flat-6', fuelType: 'Petrol', transmission: 'PDK' }
+        // Етап 3: ВИДАЛЕНО specifications для перевірки Safe Navigation (?.)
     },
     {
         id: 5,
@@ -57,7 +58,7 @@ export const CARS: Car[] = [
         price: 32000,
         imageUrl: 'https://placehold.co/400x250/006600/white?text=Toyota+Camry',
         releaseDate: new Date('2024-03-01'),
-        status: CarStatus.Available,
+        status: CarStatus.Sold, // Етап 1 & 2: Статус Sold (червоний бейдж + неактивна кнопка)
         tags: ['Hybrid', 'Reliable', 'Family'],
         specifications: { engine: '2.5L Hybrid', fuelType: 'Hybrid', transmission: 'eCVT' }
     },
@@ -66,7 +67,7 @@ export const CARS: Car[] = [
         brand: 'Porsche',
         model: 'Taycan',
         description: 'Електричний спорткар з неймовірною динамікою та технологіями.',
-        price: 140000,
+        price: 140000, // Етап 5: Ціна > 100к (золота рамка)
         imageUrl: 'https://placehold.co/400x250/111111/white?text=Porsche+Taycan',
         releaseDate: new Date('2024-04-12'),
         status: CarStatus.Reserved,

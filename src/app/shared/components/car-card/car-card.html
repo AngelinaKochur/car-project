@@ -1,26 +1,41 @@
-<div class="car-card">
+<div class="car-card" [class.premium]="car.price > 100000">
+  
+  @if (car.isDiscount) {
+    <div class="discount-badge">АКЦІЯ %</div>
+  }
+
   <img [src]="car.imageUrl" [alt]="car.brand + ' ' + car.model">
   
   <div class="card-content">
     <h3>{{ car.brand | uppercase }} {{ car.model }}</h3>
-    <p class="status" [class.sold]="car.status === 'Продано'">{{ car.status }}</p>
     
-    <p class="desc">{{ car.description }}</p>
+    <div class="status-indicator">
+      @switch (car.status) {
+        @case ('Available') { <span class="badge green">В наявності</span> }
+        @case ('Sold') { <span class="badge red">Продано</span> }
+        @case ('Reserved') { <span class="badge yellow">Заброньовано</span> }
+        @default { <span class="badge grey">Статус невідомий</span> }
+      }
+    </div>
+    
+    <p class="desc">{{ car.description?.substring(0, 100) }}</p>
     
     <div class="specs">
-      <span> {{ car.specifications.engine }}</span>
-      <span> {{ car.specifications.fuelType }}</span>
-    </div>
-
-    <div class="tags">
-      @for (tag of car.tags; track tag) {
-        <span class="tag">#{{ tag }}</span>
-      }
+      <span>{{ car.specifications?.engine }}</span>
+      <span>{{ car.specifications?.fuelType }}</span>
     </div>
 
     <div class="footer">
-  <div class="price">{{ car.price | currency:'USD':'symbol':'1.0-0' }}</div>
-  <div class="date">{{ car.releaseDate | date:'dd.MM.yyyy' }}</div>
-</div>
+      <div class="price">{{ car.price | currency:'USD':'symbol':'1.0-0' }}</div>
+      <div class="date">{{ car.releaseDate | date:'dd.MM.yyyy' }}</div>
+    </div>
+
+    <div class="actions">
+      @if (car.status === 'Available') {
+        <button class="btn-buy" (click)="onBtnClick()">Купити</button>
+      } @else {
+        <button class="btn-disabled" disabled>Немає в наявності</button>
+      }
+    </div>
   </div>
 </div>
