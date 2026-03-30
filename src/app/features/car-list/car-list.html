@@ -1,8 +1,55 @@
+<div class="filters-section" style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+  <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+    
+    <div style="flex: 2; min-width: 200px;">
+      <label style="display:block; margin-bottom: 5px; font-weight: 600;">Пошук назви:</label>
+      <input 
+        #searchInput
+        type="text" 
+        [(ngModel)]="searchQuery" 
+        (ngModelChange)="filterItems()" 
+        placeholder="Наприклад: Tesla..."
+        style="width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 5px;"
+      >
+    </div>
+
+    <div style="flex: 1; min-width: 150px;">
+      <label style="display:block; margin-bottom: 5px; font-weight: 600;">Статус:</label>
+      <select 
+        [(ngModel)]="selectedStatus" 
+        (ngModelChange)="filterItems()"
+        style="width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 5px; background: white;"
+      >
+        @for (status of statusOptions; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    <button 
+      (click)="resetFilters(searchInput)"
+      style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer; height: 42px;"
+    >
+      Очистити
+    </button>
+  </div>
+
+  <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
+    Знайдено автомобілів: <strong>{{ filteredCars.length }}</strong> 
+    @if (searchQuery) { | Пошук: "<strong>{{ searchQuery }}</strong>" }
+  </p>
+</div>
+
 <div class="car-grid">
-  @for (car of carsList; track car.id) {
+  @for (car of filteredCars; track car.id) {
     <app-car-card 
       [car]="car" 
       (carSelected)="handleCardAction($event)">
     </app-car-card>
+  } @empty {
+    <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+      <h3 style="color: #adb5bd;">Упс! Нічого не знайдено </h3>
+      <p>Спробуйте змінити параметри пошуку або очистити фільтри.</p>
+    </div>
   }
 </div>
