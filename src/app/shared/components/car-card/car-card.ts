@@ -9,15 +9,18 @@ import { Car } from '../../../models/car';
   templateUrl: './car-card.html',
   styleUrl: './car-card.css'
 })
-
 export class CarCardComponent {
-  @Input({ required: true }) car!: Car;
-
-
+  @Input() car!: Car;
+  
   @Output() carSelected = new EventEmitter<number>();
 
- 
-  onBtnClick(): void {
+  
+  onBtnClick() {
+    alert(`Ви додали ${this.car.brand} до кошика!`);
+  }
+
+
+  onDeleteClick() {
     this.carSelected.emit(this.car.id);
   }
 }

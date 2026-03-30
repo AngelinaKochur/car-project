@@ -1,9 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Observable } from 'rxjs';
 import { Car } from '../../models/car';
 import { CarService } from '../../core/services/car';
 import { CarCardComponent } from '../../shared/components/car-card/car-card';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-car-list',
@@ -13,52 +14,36 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './car-list.css'
 })
 export class CarListComponent implements OnInit {
-  // Масиви для даних
-  allCars: Car[] = [];      // Оригінальний список (не змінюємо)
-  filteredCars: Car[] = []; // Список для відображення
-
-  // Змінні для фільтрації (Two-Way Binding)
+  // Використовуємо AsyncPipe (Етап 3)
+  cars$: Observable<Car[] | null> | undefined;
+  
   searchQuery: string = '';
   selectedStatus: string = 'All';
-  
-  // Опції для випадаючого списку (Етап 4)
   statusOptions: string[] = ['All', 'Available', 'Sold', 'Reserved'];
 
   private carService = inject(CarService);
 
   ngOnInit(): void {
-    this.allCars = this.carService.getCars();
-    this.filteredCars = [...this.allCars];
+    this.cars$ = this.carService.items$; // Підписуємось на потік із сервісу
   }
 
-  // Логіка фільтрації (Етап 3 та 4)
   filterItems(): void {
-    const query = this.searchQuery.toLowerCase().trim();
-
-    this.filteredCars = this.allCars.filter(car => {
-      // Перевірка за назвою
-      const matchesSearch = car.brand.toLowerCase().includes(query) || 
-                            car.model.toLowerCase().includes(query);
-      
-      // Перевірка за статусом
-      const matchesStatus = this.selectedStatus === 'All' || car.status === this.selectedStatus;
-
-      return matchesSearch && matchesStatus;
+    this.carService.updateFilter({
+      query: this.searchQuery,
+      status: this.selectedStatus
     });
   }
 
-  // Очищення фільтрів та фокус (Етап 5)
+  handleCardAction(id: number): void {
+    if (confirm('Видалити цей автомобіль?')) {
+      this.carService.deleteItem(id);
+    }
+  }
+
   resetFilters(inputElement: HTMLInputElement): void {
     this.searchQuery = '';
     this.selectedStatus = 'All';
-    this.filteredCars = [...this.allCars];
-    
-    // Повертаємо фокус в інпут через шаблонну змінну
+    this.filterItems();
     inputElement.focus();
-  }
-
-  handleCardAction(id: number): void {
-    console.log('ID обраного авто:', id);
-    alert('Ви обрали автомобіль з ID: ' + id);
   }
 }

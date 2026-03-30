@@ -18,7 +18,7 @@
       }
     </div>
     
-    <p class="desc">{{ car.description?.substring(0, 100) }}</p>
+    <p class="desc">{{ car.description?.substring(0, 100) }}...</p>
     
     <div class="specs">
       <span>{{ car.specifications?.engine }}</span>
@@ -36,6 +36,12 @@
       } @else {
         <button class="btn-disabled" disabled>Немає в наявності</button>
       }
+    </div>
+
+    <div class="admin-actions" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+      <button class="btn-delete" (click)="onDeleteClick()" style="width: 100%; background: #ff4757; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">
+        Видалити з каталогу
+      </button>
     </div>
   </div>
 </div>
