@@ -1,8 +1,7 @@
-// Створюємо перерахування статусів (enum)
 export enum CarStatus {
-  Available = 'Available',
-  Sold = 'Sold',
-  Reserved = 'Reserved'
+    Available = 'Available',
+    Sold = 'Sold',
+    Reserved = 'Reserved'
 }
 
 export interface Car {
@@ -10,14 +9,14 @@ export interface Car {
   brand: string;
   model: string;
   price: number;
-  status: CarStatus; // Тепер він бачитиме CarStatus
+  status: CarStatus; 
   releaseDate: Date;
   imageUrl: string;
   description?: string;
   specifications?: {
     engine: string;
     fuelType: string;
-    transmission: string; // Додали для виправлення помилок у mock-data
+    transmission?: string;
   };
   tags: string[];
   isDiscount?: boolean;

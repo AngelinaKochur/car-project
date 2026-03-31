@@ -1,0 +1,15 @@
+header {
+  background-color: #1a2a44; /* Темно-синій */
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  border-bottom: 5px solid #d32f2f; /* Червона смуга */
+  font-family: 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}

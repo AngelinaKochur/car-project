@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'car-header',
-  standalone: true, // ОЦЕ ТРЕБА ПЕРЕВІРИТИ
-  template: `
-    <header style="background: #1d3557; color: white; padding: 20px; text-align: center; border-bottom: 5px solid #e63946;">
-      <h1>AUTO DRIVE PORTAL</h1>
-    </header>
-  `
+  selector: 'app-header',
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './header.html',
+  styleUrl: './header.css'
 })
 export class HeaderComponent {}

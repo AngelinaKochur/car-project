@@ -1,0 +1,16 @@
+@if (car$ | async; as car) {
+  <div style="padding: 20px;">
+    <button routerLink="/cars">← Назад</button>
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+    
+    <div style="background: #f4f4f4; padding: 15px; border-radius: 8px; margin-top: 20px;">
+      <h3>Технічні характеристики:</h3>
+      <ul>
+        <li>Двигун: {{ car.specifications?.engine }}</li>
+        <li>Паливо: {{ car.specifications?.fuelType }}</li> <li>Трансмісія: {{ car.specifications?.transmission }}</li>
+      </ul>
+    </div>
+  </div>
+} @else {
+  <p>Завантаження даних... ⏳</p>
+}

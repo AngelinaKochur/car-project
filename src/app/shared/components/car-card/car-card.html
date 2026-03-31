@@ -1,47 +1,16 @@
-<div class="car-card" [class.premium]="car.price > 100000">
-  
-  @if (car.isDiscount) {
-    <div class="discount-badge">АКЦІЯ %</div>
-  }
-
-  <img [src]="car.imageUrl" [alt]="car.brand + ' ' + car.model">
+<div class="card">
+  <img [src]="car.imageUrl" [alt]="car.brand">
   
   <div class="card-content">
-    <h3>{{ car.brand | uppercase }} {{ car.model }}</h3>
+    <h3>{{ car.brand }} {{ car.model }}</h3>
+    <p class="price">{{ car.price | currency:'USD' }}</p>
+    <span class="status-badge" [ngClass]="car.status.toLowerCase()">
+      {{ car.status }}
+    </span>
     
-    <div class="status-indicator">
-      @switch (car.status) {
-        @case ('Available') { <span class="badge green">В наявності</span> }
-        @case ('Sold') { <span class="badge red">Продано</span> }
-        @case ('Reserved') { <span class="badge yellow">Заброньовано</span> }
-        @default { <span class="badge grey">Статус невідомий</span> }
-      }
-    </div>
-    
-    <p class="desc">{{ car.description?.substring(0, 100) }}...</p>
-    
-    <div class="specs">
-      <span>{{ car.specifications?.engine }}</span>
-      <span>{{ car.specifications?.fuelType }}</span>
-    </div>
-
-    <div class="footer">
-      <div class="price">{{ car.price | currency:'USD':'symbol':'1.0-0' }}</div>
-      <div class="date">{{ car.releaseDate | date:'dd.MM.yyyy' }}</div>
-    </div>
-
     <div class="actions">
-      @if (car.status === 'Available') {
-        <button class="btn-buy" (click)="onBtnClick()">Купити</button>
-      } @else {
-        <button class="btn-disabled" disabled>Немає в наявності</button>
-      }
-    </div>
-
-    <div class="admin-actions" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
-      <button class="btn-delete" (click)="onDeleteClick()" style="width: 100%; background: #ff4757; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">
-        Видалити з каталогу
-      </button>
+      <button [routerLink]="['/car', car.id]">Деталі</button>
+      <button class="delete-btn" (click)="onBtnClick()">Видалити</button>
     </div>
   </div>
 </div>
