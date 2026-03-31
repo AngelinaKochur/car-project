@@ -1,0 +1,27 @@
+<div class="search-container">
+  <input 
+    type="text" 
+    [(ngModel)]="searchQuery" 
+    (input)="filterItems()" 
+    placeholder="Введіть бренд або модель..." 
+    #searchInput 
+  >
+  
+  <select [(ngModel)]="selectedStatus" (change)="filterItems()">
+    @for (status of statusOptions; track status) {
+      <option [value]="status">{{ status }}</option>
+    }
+  </select>
+  
+  <button (click)="resetFilters(searchInput)">Очистити</button>
+</div>
+
+@if (cars$ | async; as carsList) {
+  <div class="car-grid">
+    @for (car of carsList; track car.id) {
+      <app-car-card [car]="car"></app-car-card>
+    } @empty {
+      <p>Нічого не знайдено 🏎️💨</p>
+    }
+  </div>
+} ```
